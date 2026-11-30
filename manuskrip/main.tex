@@ -1,0 +1,49 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\title{Reproduksi Fungsi Bessel $J_0(x)$ dan Aproksimasi Asimtotiknya}
+\author{Dinda}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Pendahuluan}
+Fungsi Bessel muncul dalam penyelesaian persamaan gelombang dalam koordinat silinder. Pada naskah ini kami mereproduksi $J_0(x)$ dan membandingkannya dengan bentuk asimtotiknya.
+
+\section{Metode}
+Perhitungan dilakukan dengan Python menggunakan \texttt{scipy.special.jv}. Parameter simulasi tersimpan di \texttt{scripts/config.py}.
+
+\section{Hasil}
+Gambar \ref{fig:1} menunjukkan $J_0(x)$, $J_1(x)$, dan $J_2(x)$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/fig1_bessel.png}
+\caption{Fungsi Bessel $J_0$, $J_1$, $J_2$.}
+\label{fig:1}
+\end{figure}
+
+Gambar \ref{fig:2} membandingkan hasil eksak dengan aproksimasi asimtotik, sedangkan Gambar \ref{fig:3} menunjukkan errornya yang menurun seiring bertambahnya $x$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/fig2_asymptotic.png}
+\caption{Exact vs Asymptotic $J_0(x)$.}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/fig3_error.png}
+\caption{Error aproksimasi asimtotik.}
+\label{fig:3}
+\end{figure}
+
+\section{Kesimpulan}
+Aproksimasi asimtotik semakin akurat untuk $x$ besar, sesuai dengan teori.
+
+\end{document}
